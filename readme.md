@@ -1,69 +1,97 @@
 # 301 Warriors
 
-**NOTE**: the partner’s repo already had a D3 tag pointing to unrelated work, so the submission is tagged 301-warriors-D3. here’s the snapshot link: https://github.com/cheapreats/ce/releases/tag/301-warriors-D3
+**NOTE**: the partner’s repo already had a D3 tag pointing to unrelated work, so the submission is tagged 301-warriors-D3. 
+Here is the snapshot link: https://github.com/cheapreats/ce/releases/tag/301-warriors-D3
 ​
 ## Partner Introduction
-**Partner Organization**: Savi Finance
 
-**Primary Point of Contact**: 
+**Partner Organization**: Savi Finance, Personal Finance & Budget App
+
+**Primary Point of Contact**:
+
  * Name: Ralph Maamari
- * Email: ralphpalxyz@gmail.com
+ * Email: `ralphpalxyz@gmail.com`
  * Title: Co-founder and CEO of Savi Finance
- * Role: Primary Point of Contact
 
-**About the Partner Organization**:
+**About Savi Finance**:
 
 Savi Finance is a Toronto-based personal finance technology company focused on helping people take control of their financial future. Its platform brings financial accounts, spending insights, goals, and planning tools together in one place, with AI-powered features designed to make financial management simpler and more accessible.
 
 ## Description
 
-Our project introduces an AI-powered Cineplex booking concierge as a new feature within Savi Finance. Designed for moviegoers, the agent allows users to request movie recommendations and bookings, set personal preferences, and explore available movie options through natural conversation. It interprets user requests, helps discover theatres, movies, and showtimes, and guides users through seat selection and reviewing their booking summary.
+### Problem 
 
-This feature aims to simplify the traditional movie-booking process by reducing the need to manually navigate the Cineplex website. Users can discover and select their preferred movie options conversationally while maintaining control over the final booking and payment process.
+Traditional movie-booking platforms require users to navigate multiple pages to discover movies, compare theatres and showtimes, select seats, and review their bookings. This process can be time-consuming, particularly for users with specific preferences or recurring movie-going habits.
 
-[View our interactive mockup](deliverables/D1/mockup.md)
+### Our Solution
+
+Our project introduces an AI-powered Cineplex booking concierge as a new feature within Savi Finance. Through natural conversation, users can discover movies, explore nearby theatres, find showtimes, and select seats without manually navigating the Cineplex website.
+
+The agent interprets user requests, incorporates saved preferences, and coordinates interactions with Cineplex through browser automation. Users retain control over their selections and can review their booking summary before proceeding.
+
+The goal is to make movie discovery and booking more conversational, personalized, and accessible while integrating the experience into Savi Finance's existing platform.
 ​
 ## Key Features
-### Conversational Movie Booking
-Users can describe the movie experience they want in natural language. Savi interprets the request, combines it with relevant saved preferences, and proposes a suitable booking.
+### Conversational Movie Discovery
+- Discover movies currently playing at Cineplex theatres.
+- Search using natural-language preferences, including location, genre, occasion, and preferred viewing time.
+- Receive personalized movie recommendations.
 
 ### Personalized Booking Preferences
-Savi can remember preferences such as a user's usual ticket quantity, theatre, movie format, and seating preferences. Users can always review and override remembered information for an individual booking.
+- Save preferences such as preferred theatre, ticket quantity, movie format, and seating preferences.
+- Incorporate saved preferences into future booking requests.
+- Review and override saved preferences for individual bookings.
 
-### Movie, Showtime, and Seat Selection
-Users can review or modify the recommended movie, theatre, format, showtime, ticket quantity, and seats. Savi can also suggest seats based on the user's seating preferences.
+### Theatre, Movie, and Showtime Selection
+- Explore available theatres, movies, and showtimes.
+- Filter options by date, format, and other preferences.
+- Refine an existing search conversationally without restarting the workflow
 
-### Review, Checkout, and Tickets
-Before payment, users can review the complete booking and make changes. After a successful booking, Savi displays the booking confirmation and digital ticket information.
+### Automatic and Manual Seat Selection
+- Automatically select available seats based on ticket quantity and seating preferences.
+- Manually select seats using an interactive seating map.
+- Switch between standard and D-BOX seating.
+- View available, occupied, and accessible seats with corresponding labels.
 
-### Recurring Auto-Booking
-Returning users can save recurring movie-going preferences. Savi can use these preferences to prepare a booking proposal that the user can modify, approve, or skip.
+### Booking Summary
+- Review the complete order breakdown, including ticket quantities, individual ticket prices, fees, taxes, and total cost.
+- Modify booking selections directly through chat and refresh the quote to reflect the latest selections and pricing before proceeding to checkout.
 
-### Group Booking Coordination
-Users can invite friends to a booking by Savi username or email. Savi can track participant confirmations and help coordinate whether the organizer waits, proceeds alone, purchases all tickets, or sends split-payment requests.
+### Checkout and Stripe Payment Processing
+- Complete the checkout process through a Stripe-integrated payment workflow.
+- Review and confirm payment details through Stripe's hosted payment experience.
+- Handle payment states, including pending, successful, declined, cancelled, and expired transactions.
 
-### Coupons, Vouchers, and Credits
-During checkout, Savi can surface eligible savings from both authorized connected email accounts and Savi-provided offers. Users choose which eligible savings to apply before payment.
+### Booking Confirmation and Digital Tickets
+- Retrieve booking confirmation details following a successful payment and booking.
+- Display the confirmed booking information, including the selected movie, theatre, showtime, seats, and ticket details.
+- Provide users with digital ticket information so they can reference their completed bookings.
+- Ensure users can distinguish between pending payments and successfully confirmed bookings.
 
-## Core Workflow
+### CAPTCHA and Bot-Detection Handling
+- Detect provider-side CAPTCHA and bot-detection challenges.
+- Capture challenge screenshots and provide Browserbase Live View for human intervention.
+- Track pending challenges and verify their resolution on the backend before continuing the original operation.
 
-The current version of this project supports the following use cases:
+## Future Product Extensions
 
-1. **Movie Discovery**: Find movies currently playing at Cineplex theatres near a specified location (i.e. user's location) and date.
+The following capabilities are potential extensions for future development:
 
-2. **Filter Movie Options**: Search by genre, new releases, format (IMAX or UltraAVX), occasion, or preferred time.
+- **Recurring Auto-Booking:** Allow users to save recurring movie-going
+  preferences and prepare booking proposals automatically.
+- **Group Booking Coordination:** Allow users to invite friends,
+  coordinate confirmations, and manage group payments.
+- **Coupons, Vouchers, and Credits:** Surface eligible discounts and
+  allow users to apply them during checkout.
 
-3. **Find and Select Showtimes**: View and select available movies and showtimes for a selected theatre and date.
+## Application Workflow
 
-4. **Refine Requests Conversationally**: Change the location, date, theatre, movie, or time without restarting the search.
-
-5. **Remember Preferences**: Save preferences such as a usual theatre, favourite genres, preferred format, or viewing time.
-
-6. **Start a New Request**: Reset the current search and begin a new movie discovery request.
-
-7. **Select a Seat**: Automatically select the best available seats based on the number of tickets, or manually choose preferred seats from the seating map. Users can also switch to D-BOX seating.
-
-9. **Review Booking Summary**: View a summary of the selected theatre, movie, showtime, and seats. This does not include checkout or payment processing.
+1. **Movie Discovery:** Find movies playing at Cineplex theatres based on location, date, and preferences.
+2. **Theatre and Showtime Selection:** Explore available theatres, movies, and showtimes, refining the search conversationally.
+3. **Preference and Seat Selection:** Apply saved preferences, automatically select seats, or manually choose seats using the interactive seating map.
+4. **Booking Review:** Review the selected movie, theatre, showtime, seats, ticket quantities, and complete pricing breakdown.
+5. **Payment:** Proceed through Stripe's hosted payment experience to complete the transaction.
+6. **Booking Confirmation:** Retrieve and display the confirmed booking details and digital ticket information following successful payment and booking.
 
 ### Example Screenshots:
 
@@ -93,17 +121,34 @@ The current version of this project supports the following use cases:
   <em>Right: The final booking summary before checkout.</em>
 </p>
 
-## Instructions For Use
+## Installation and Instructions for Use
+
+### Requirements
+- An Android device or Android emulator
+- Internet access
+- The provided evaluation APK
 
 ### 1. Install the app
 
 Open the link in an **incognito/private browser window only**.
 
-**[Download the grading APK for D3](https://expo.dev/artifacts/eas/yDBSoeRq_DHV07A_PkVaqQOMjscm2JDK-AVscRAHISs.apk)** or scan the QR code below. 
+**[Download the grading APK for D3](https://expo.dev/artifacts/eas/yDBSoeRq_DHV07A_PkVaqQOMjscm2JDK-AVscRAHISs.apk)** 
+
+Alternatively, scan the QR code:
 ![D3 APK download QR code](deliverables/D3/apkqrcode.png)
 
-- **Android:** Download and open the `.apk` file, follow the installation prompts, then open Savi Finance.
-- **Mac:** Start an Android emulator through Android Studio’s **Virtual Device Manager**. Drag the downloaded APK onto the **running emulator window**, then open Savi Finance.
+**Android device:** 
+1. Download the APK.
+2. Open the downloaded file.
+3. Follow the installation prompts.
+4. Launch Savi Finance.
+
+**Mac using an Android emulator:**
+1. Open Android Studio.
+2. Navigate to Virtual Device Manager.
+3. Start an Android emulator.
+4. Drag the downloaded APK onto the running emulator window.
+5. Launch Savi Finance.
 
 The app opens signed in to a **demo account**. Internet access is required. The APK does not run on iPhones or the iOS Simulator.
 
@@ -112,15 +157,13 @@ The app opens signed in to a **demo account**. Internet access is required. The 
 Select the **Ask Savi** tab at the bottom of the screen.
 
 ### 3. Movie Discovery
-**Use the suggestion chips to test this build.** Manually typed requests currently return the default AI response. Booking and payment are not included.
+Enter a natural-language request, such as:
 
-Tap one of the following suggestion chips:
-- **Movies near me**
-- **Theatres in Waterloo**
-- **Movies tonight**
-- **Pick a movie for me**
+- "Show me movies in Toronto today."
+- "Find movies playing tonight."
+- "Show me IMAX movies near me."
 
-Manually select a **theatre** to view its available movies and showtimes. Savi automatically selects the best available movie, showtime, and seats based on your request. Select `Other Movies` to explore alternative movie and showtime options.
+Select a theatre from the search results to view its available movies and showtimes. Savi automatically recommends a suitable movie, showtime, and seats based on your request. Select `Other Movies` to explore alternative movie and showtime options.
 
 ### 4. Seat Selection
 After selecting a theatre, movie, and showtime, Savi automatically selects the best available seats based on the number of tickets.
@@ -132,11 +175,82 @@ To change the selection:
 4. Review the seating map, which indicates available, occupied, and accessible seats, with labels explaining each category.
 5. Click `Use These Seats`, then click `Save` to proceed to the final booking summary.
 
+### 5. Booking Summary and Checkout
+Review your booking details and complete the checkout process:
+
+1. **Review Pricing**: View the complete order breakdown, including adult and child ticket quantities, individual ticket prices, fees, taxes, and total cost.
+2. **Edit Your Selection**: Click `Edit` to modify your booking:
+   - Changing the theatre, movie, or showtime restarts the selection process.
+   - Modifying seats or adult/child ticket quantities prompts you to select seats again.
+3. **Refresh Quote**: Click `Refresh Quote` to retrieve updated pricing based on your latest selections.
+4. **Continue to Payment**: Click `Continue to Payment` to proceed to Stripe's hosted payment experience and complete your transaction
+
+### 6. Payment and Booking Confirmation
+After completing payment through Stripe:
+
+1. Return to the Savi Finance application.
+2. Allow the application to retrieve and display the latest payment and booking status.
+3. Review your booking confirmation and digital tickets, including the confirmed movie, theatre, showtime, and seat details.
+
+**Important**: Payment and booking statuses are displayed in the application so users can distinguish between pending transactions and successfully confirmed bookings.
+
+## Technology Stack and Architecture
+
+The project extends the existing Savi Finance codebase by integrating mobile application functionality, backend services, and browser automation to support the Cineplex booking concierge.
+
+### Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Mobile Application | React Native, TypeScript, Expo, Styled Components |
+| Backend / API | Go |
+| Database | MongoDB |
+| Browser Automation | Browserbase, Playwright |
+| Execution Coordination | Redis |
+| Build and Testing | Bazel, Jest, Node.js, Python |
+| Chrome Extension | HTML, CSS, JavaScript |
+
+### System Components
+
+**Mobile Application (`sba-mobile/`)**
+
+Provides the Ask Savi interface, movie discovery experience, interactive seating map, booking summary, and checkout experience. It communicates with backend services to retrieve movie and booking information and display payment and booking updates.
+
+**Backend API (`sf1/api/`)**
+
+Handles application requests, coordinates AI tool execution, and processes Cineplex-related responses. It also handles structured errors returned by the browser worker and coordinates the booking workflow.
+
+**Cineplex Browser Worker (`sf1/cineplex-browser-worker/`)**
+
+Interacts with the external Cineplex website through browser automation. It handles theatre discovery, showtime retrieval, seat information extraction, and provider-side CAPTCHA and bot-detection challenges.
+
+**Execution Coordination**
+
+Redis-based coordination and browser session management support browser automation workflows, challenge tracking, and recovery when interactions with Cineplex are interrupted.
+
+### Main Integration Flow
+
+1. **User Request:** The user submits a movie discovery or booking request through Ask Savi.
+2. **Backend Processing:** The backend processes the request and invokes the appropriate Cineplex AI tool.
+3. **Browser Automation:** The Cineplex browser worker interacts with the external website to retrieve movie, theatre, showtime, and seat information.
+4. **Application Response:** The backend processes the retrieved information and returns it to the mobile application.
+5. **Checkout:** The user reviews the booking summary and proceeds through Stripe's hosted payment workflow.
+6. **Confirmation:** The application retrieves and displays the completed booking and digital ticket information.
+
 ## Testing
 
-Frameworks: Go's `testing` package run through Bazel (backend and Cineplex worker), Node scripts, Python `unittest`, and Jest (mobile app).
+The project includes automated tests covering backend functionality, browser automation, seat-map processing, and mobile application components.
 
-### Run the tests (no credentials needed)
+### Testing Frameworks
+
+- Go testing package, executed through Bazel.
+- Node.js test scripts.
+- Python unittest.
+- Jest for the React Native application.
+
+### Run Automated Tests
+
+No external credentials are required for the following automated tests.
 
 From `sf1/`:
 
@@ -146,7 +260,7 @@ node cineplex-browser-worker/seat_preview_dom_test.mjs
 python3 -B -m unittest discover -s cineplex-browser-worker -p run_live_seats_test.py
 ```
 
-Then the mobile app:
+Run the mobile application tests:
 
 ```bash
 cd sba-mobile && npm ci && npm test -- ask-savi
@@ -154,7 +268,7 @@ cd sba-mobile && npm ci && npm test -- ask-savi
 
 Each command prints the passing and failing tests. The Bazel and Jest suites also run in CI on pull requests (`.github/workflows/ci_pr.yaml`).
 
-### What is covered
+### Test Coverage
 
 | Area | Tests |
 |---|---|
@@ -165,11 +279,15 @@ Each command prints the passing and failing tests. The Bazel and Jest suites als
 | `cineplex_discovery` AI tool (inputs, outputs, error codes) | `sf1/api/rpc/handlers/send_ai_chat_message/tools/cineplex_discovery_test.go` |
 | Ask Savi showtime, theatre and chat cards | `sba-mobile/components/ask-savi/*.spec.tsx` |
 
-### Live end-to-end test (needs Browserbase credentials)
+### Optional Live End-to-End Test
 
 This test calls the real Cineplex site through Browserbase. It covers theatre and showtime discovery, live seat retrieval, and backend normalization of the seat map. It uses one paid Browserbase session, so it is optional and is not part of CI.
 
-**Requirements:** Bazel (or Bazelisk) on your `PATH`, a Linux or WSL environment, and Browserbase credentials.
+#### Requirements:
+
+- Bazel or Bazelisk available on PATH.
+- Linux or WSL environment.
+- Browserbase API credentials.
 
 From `sf1/`:
 
@@ -188,79 +306,7 @@ The script builds the worker test, runs it, then validates the result with the b
 
 Optional: `CINEPLEX_LIVE_SELECTION=first` (default) or `alternate` chooses which suitable showing is used. Do not set `CINEPLEX_PREVIEW_URL` or `CINEPLEX_TARGET_SHOWTIME_ID`, because the script refuses to run with them.
 
-## Development Requirements
-### Technology Stack
-
-The current partner-confirmed stack includes:
-
-- **Mobile:** React Native, TypeScript, Expo, Styled Components
-- **Backend / SF1 API:** Go, MongoDB
-- **Browser Automation:** Browserbase, Playwright
-- **Chrome Extension:** HTML, CSS, JavaScript
-- **Other option discussed with partner:** Computer Use
-
-The existing Cineplex browser-worker also uses infrastructure including Bazel, Redis-based execution coordination, and browser automation abstractions.
-
-### Local Development
-
-A developer will require access to the Savi codebase and the services/configuration supplied by the partner.
-
-## Deployment and Github Workflow
-
-### GitHub Workflow
-​The team uses `main` as the stable integration branch. Development work is completed on separate branches rather than directly on `main`.
-
-Branches follow the convention:
-
-- `feat(cineplex): <feature-name>` for new functionality
-- `fix(cineplex): <issue-name>` for bug fixes
-- `docs(cineplex): <change-name>` for documentation changes
-
-When a task is ready:
-
-1. The developer pushes their branch to GitHub.
-2. The developer opens a pull request from their branch into `main`.
-3. At least one other team member reviews the pull request.
-4. The author resolves requested changes and merge conflicts.
-5. Relevant tests must pass before the pull request is merged.
-6. Approved changes are merged into `main`.
-
-### Deployment
-
-The release flow is:
-
-`Development Branch → Pull Request → Review & Testing → main → Deployment`
-
-Only reviewed code merged into `main` should be eligible for deployment.
-
- ## Coding Standards and Guidelines
- 
-We follow idiomatic Go and TypeScript/React Native conventions, use descriptive naming, keep components and functions focused, and follow the existing structure of the Savi codebase. Code should be formatted and linted using the tools configured in the relevant repository, and new functionality should include appropriate testing where feasible.
-​
- ## Licenses
-​
-This project uses the **MIT License** for code authored by the CSC301 team. We chose MIT because it is a simple and permissive license that allows others to use, modify, and distribute our code while preserving attribution and the original license notice.
-
-This license applies only to code owned by the student team. Any pre-existing Savi Finance code, third-party libraries, or external dependencies remain subject to their original licenses and ownership terms.
-
-## Deployed URL / Access Instructions
-
-Open the link in an **incognito/private browser window** to download the APK.
-**[Download the grading APK for D3](https://expo.dev/artifacts/eas/yDBSoeRq_DHV07A_PkVaqQOMjscm2JDK-AVscRAHISs.apk)** 
-
-See [Instructions for use](#instructions-for-use) above for the scannable APK QR code, **Android installation** and **Mac emulator** instructions.
-
-This evaluation build is signed in to a **demo account**. Test using the **movie suggestion chips**; manually typed movie requests currently return the default AI response.
-
-## Video walkthrough
-[Watch the D3 app demo on Google Drive](https://drive.google.com/drive/folders/1YgJ7Md3n5PAKQMQkcc001SYnELHp-_mQ)
-
-
-## D3 Improvement Highlight
-
-Since D2, we have extended the booking workflow beyond movie and showtime discovery by implementing automatic and manual seat selection, allowing users to customize their seats and review a final booking summary. We also implemented CAPTCHA and bot-detection handling in the Cineplex worker to detect provider-side challenges and return structured error responses. Users can explore the seat-selection improvements after choosing a theatre, movie, and showtime, while the CAPTCHA handling operates in the backend during Cineplex interactions.
-
-## Non-Functional Requirements
+## Security and Non-Functional Requirements
 
 ### Accessibility
 
@@ -278,13 +324,34 @@ We considered mobile accessibility by aiming to make the movie discovery and boo
   <em>Right: Enlarged seating map with zoom-in and zoom-out controls.</em>
 </p>
 
+### CAPTCHA and Bot-Detection Handling
+
+Interactions with external websites can be interrupted by provider-side bot-detection mechanisms, including CAPTCHA challenges.
+
+To address this, the Cineplex browser worker implements structured challenge handling:
+
+1. **Challenge Detection**: The worker detects provider-side blocking and identifies when an interactive challenge is required.
+2. **Challenge Tracking**: The backend creates a PendingChallenge record containing the challenge ID, booking session, browser session, original operation, status, and expiration time.
+3. **Human Intervention**: A screenshot and Browserbase Live View URL are returned to support manual challenge resolution.
+4. **Backend Verification**: The backend checks browser session ownership and independently verifies that the challenge has been resolved.
+5. **Operation Recovery**: Once verified, the original operation can be replayed.
+
+The frontend cannot independently mark a CAPTCHA as successfully resolved.
+
 ### Security and Data Handling
 
-We considered security throughout the Cineplex integration by implementing structured error handling for provider-side CAPTCHA and bot-detection challenges. The backend tracks pending challenges, validates browser session ownership, and independently verifies that a challenge has been resolved before replaying the original operation. This prevents the frontend from simply declaring a CAPTCHA solved without backend verification.
+The Cineplex integration incorporates backend validation and secure credential management to protect browser automation sessions and prevent unauthorized challenge resolution.
 
-We also use environment-based configuration for sensitive credentials, including the Cineplex worker service secret and Browserbase API credentials, rather than embedding these values directly in the worker's source code.
+Key security measures include:
 
-**CAPTCHA Detection/Response**
+- **Session Ownership Validation:** Validates browser session ownership before processing a pending challenge.
+- **Backend Challenge Verification:** Independently inspects browser state and verifies challenge resolution before resuming an operation.
+- **Environment-Based Credentials:** Loads sensitive service and Browserbase credentials from environment variables rather than hardcoding them in source code.
+- **Challenge Expiration:** Tracks challenge expiration to prevent stale challenges from being reused.
+
+### Code Examples
+
+#### CAPTCHA Detection and Response
 
 The worker detects provider-side CAPTCHA and bot-detection challenges and routes blocked requests to the challenge-handling logic, returning a structured error response.
 
@@ -296,7 +363,7 @@ if out["providerBlocked"] == true {
 }
 ```
 
-**Challenge Tracking**
+#### Challenge Tracking
 
 When an interactive challenge is detected, the backend creates and stores a PendingChallenge record containing the challenge ID, session information, original operation, status, and expiration time.
 
@@ -324,7 +391,7 @@ record := PendingChallenge{
 	return blocked
 ```
 
-**Backend Verification**
+#### Backend Verification
 
 In `sf1/cineplex-browser-worker/handlers.go`, the `CompleteChallenge` function validates browser session ownership, inspects the browser state, and independently verifies that the CAPTCHA challenge has been resolved before replaying the original operation.
 
@@ -353,7 +420,7 @@ if !verified {
 }
 ```
 
-**Credential Configuration**
+#### Credential Configuration
 
 In `sf1/cineplex-browser-worker/core.go`, in function `ParseConfig`, the worker loads its service authentication secret and Browserbase credentials from environment variables and validates that the required service secret is configured.
 
@@ -376,3 +443,97 @@ if c.Provider == "browserbase" && (c.BrowserbaseAPIKey == "" || c.BrowserbasePro
     return Config{}, fmt.Errorf("Browserbase configuration is required")
 }
 ```
+
+## Development and Project Maintenance
+
+This project builds on Savi Finance's existing codebase. Future developers should understand the existing architecture and conventions before modifying shared application components.
+​
+### Repository Access and Setup 
+
+Developers continuing this project require:
+- Authorized access to the Savi Finance GitHub repository.
+- Access to the relevant development environment and dependencies.
+- Required configuration and credentials supplied by Savi Finance.
+- Familiarity with the mobile application, Go backend, and Cineplex browser worker.
+
+The project is maintained within the existing Savi codebase rather than as an independently deployable application.
+
+For changes involving the Cineplex integration, begin by reviewing:
+- `sba-mobile/` for mobile application functionality.
+- `sf1/api/` for backend request handling and AI tool integration.
+- `sf1/cineplex-browser-worker/` for browser automation and Cineplex interactions.
+
+Run the relevant automated tests before submitting changes.
+
+### Coding Standards
+
+We follow the existing conventions of the Savi Finance codebase.
+
+- Use idiomatic Go and TypeScript/React Native conventions.
+- Use descriptive variable, function, and component names.
+- Keep functions and components focused and maintainable.
+- Follow the existing repository structure.
+- Format and lint code using the tools configured in the relevant project.
+- Include appropriate automated tests when introducing or modifying functionality.
+- Avoid introducing unnecessary dependencies or duplicating existing functionality.
+
+### GitHub Development Workflow
+The team uses `main` as the stable integration branch. Development should take place on separate feature branches rather than directly on main.
+
+Branch naming conventions:
+- `feat(cineplex)`: <feature-name> — New functionality.
+- `fix(cineplex)`: <issue-name> — Bug fixes.
+- `docs(cineplex)`: <change-name> — Documentation changes.
+
+**Pull request process**:
+
+- Create a development branch from the latest main.
+- Implement the required changes.
+- Run the relevant automated tests.
+- Push the branch to GitHub.
+- Open a pull request targeting main.
+- Request a review from at least one other contributor.
+- Address review feedback and resolve merge conflicts.
+- Ensure relevant CI checks pass.
+- Merge the approved pull request into main.
+
+### Deployment and Release Management
+
+The expected development and release workflow is:
+
+`Development Branch → Pull Request → Code Review → Automated Testing → main → Deployment`
+
+Only reviewed and approved changes should be merged into main and made eligible for deployment.
+
+The existing Savi deployment infrastructure should be used when releasing changes. Future developers should coordinate with Savi Finance to obtain the appropriate deployment permissions, environment configuration, and release procedures.
+​
+### Future Maintenance Recommendations 
+
+To support continued development by Savi Finance or another engineering team:
+
+- **Maintain documentation**: Update the README whenever application workflows, supported features, or setup requirements change.
+- **Preserve test coverage**: Add regression tests when modifying Cineplex interactions, seat-map extraction, or challenge-handling logic.
+- **Monitor external dependencies**: Cineplex may change its website structure or introduce new bot-detection mechanisms. Browser automation should be tested when these changes occur.
+- **Protect credentials**: Use authorized environment-based configuration and rotate credentials when necessary.
+- **Review dependencies**: Keep application dependencies and testing tools compatible with the existing codebase.
+- **Maintain CI**: Ensure automated tests continue running on pull requests.
+- **Document architectural changes**: Explain new integrations, API contracts, and changes to the browser automation workflow for future contributors.
+  
+ ## License
+​
+This project uses the **MIT License** for code authored by the CSC301 team. We chose MIT because it is a simple and permissive license that allows others to use, modify, and distribute our code while preserving attribution and the original license notice.
+
+This license applies only to code owned by the student team. Any pre-existing Savi Finance code, third-party libraries, or external dependencies remain subject to their original licenses and ownership terms.
+
+## Demo and Evaluation Resources
+
+**Interactive Mockup**:
+[View our mockup](deliverables/D1/mockup.md)
+
+**D3 Evaluation Build**:
+[Download the grading APK for D3](https://expo.dev/artifacts/eas/yDBSoeRq_DHV07A_PkVaqQOMjscm2JDK-AVscRAHISs.apk)
+
+**Video walkthrough**:
+[Watch the D3 app demo on Google Drive](https://drive.google.com/drive/folders/1YgJ7Md3n5PAKQMQkcc001SYnELHp-_mQ)
+
+For installation, testing, and usage instructions, refer to Sections _Installation and Instructions for Use_ and _Testing_ above.
