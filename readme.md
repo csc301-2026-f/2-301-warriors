@@ -156,11 +156,15 @@ The app opens signed in to a **demo account**. Internet access is required. The 
 Select the **Ask Savi** tab at the bottom of the screen.
 
 ### 3. Movie Discovery
-Enter a natural-language request, such as:
+**Use the suggestion chips to test this build.** Manually typed requests currently return the default AI response due to an LLM issue.
 
-- "Show me movies in Toronto today."
-- "Find movies playing tonight."
-- "Show me IMAX movies near me."
+Tap one of the following suggestion chips:
+- Movies near me
+- Theatres in Waterloo
+- Movies tonight
+- Pick a movie for me
+
+Review the displayed **theatre, movie, and showtime options**.
 
 Select a theatre from the search results to view its available movies and showtimes. Savi automatically recommends a suitable movie, showtime, and seats based on your request. Select `Other Movies` to explore alternative movie and showtime options.
 
