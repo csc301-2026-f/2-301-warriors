@@ -107,19 +107,44 @@ The following capabilities are potential extensions for future development:
   <em>Right: The user setting preferences for the agent to remember for future bookings.</em>
 </p>
 
-#### Seat Selection and Booking Summary
+#### Seat Selection
 
 <p align="center">
-  <img src="deliverables/D3/seat_selection.jpg" alt="Savi automatically selecting seats for a movie booking" width="250">
+  <img src="deliverables/D3/seat_selection.jpg" alt="Savi's recommended seat selection based on the user's preferences" width="250">
   <img src="deliverables/D3/seat_map.jpg" alt="Cineplex seating map showing available, occupied, and accessible seats" width="250">
-  <img src="deliverables/D3/booking_summary.jpg" alt="Booking summary displaying the selected movie, showtime, and seats" width="250">
+  <img src="deliverables/screenshots/tell_me_more_seats.jpg" alt="Additional details about Savi's seat recommendations" width="250">
 </p>
 
 <p align="center">
-  <em>Left: Savi's automatic seat selection.</em><br>
+  <em>Left: Savi's recommended seat selection based on the user's preferences.</em><br>
   <em>Centre: The seating map where users can change their seats.</em><br>
-  <em>Right: The final booking summary before checkout.</em>
+  <em>Right: Additional details about Savi's seat recommendations.</em>
 </p>
+
+#### Booking Summary and Continue to Payment
+
+<p align="center">
+  <img src="deliverables/screenshots/booking_summary.jpg" alt="Booking summary displaying the selected movie, theatre, showtime, seats, and ticket pricing" width="250">
+  <img src="deliverables/screenshots/continue_to_payment.jpg" alt="Option to continue to payment" width="250">
+</p>
+
+<p align="center">
+  <em>Left: Booking summary with selected movie, showtime, seats, and pricing.</em><br>
+  <em>Right: Option to continue to payment.</em>
+</p>
+
+#### Payment and Booking Confirmation
+
+<p align="center">
+  <img src="deliverables/screenshots/payment.jpg" alt="Checkout pop-up before proceeding to external payment page" width="250">
+  <img src="deliverables/screenshots/booking_confirmation.jpg" alt="Cineplex seating map showing available, occupied, and accessible seats" width="250">
+</p>
+
+<p align="center">
+  <em>Left: Checkout pop-up before redirecting to the external payment page.</em><br>
+  <em>Right: Booking confirmation displayed after the booking process.</em>
+</p>
+
 
 ## Installation and Instructions for Use
 
@@ -537,6 +562,6 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 [Download the grading APK for D4](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
 
 **Video walkthrough**:
-[Watch the D4 app demo on Google Drive](https://drive.google.com/drive/folders/1YgJ7Md3n5PAKQMQkcc001SYnELHp-_mQ)
+[Watch the D4 app demo on Google Drive](https://drive.google.com/file/d/1k3Paie2iiXIufOCsNJUfwD9DvKy_sC_w/view?usp=sharing)
 
 For installation, testing, and usage instructions, refer to Sections _Installation and Instructions for Use_ and _Testing_ above.
