@@ -128,14 +128,13 @@ The following capabilities are potential extensions for future development:
 - Internet access
 - The provided evaluation APK
 
-### 1. Install the app
+Open the [direct download for the D4 grading APK](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk) in an **incognito or private browser window**.
 
-Open the link in an **incognito/private browser window only**.
+If the Expo link is unavailable, download the APK from the [permanent Google Drive folder](https://drive.google.com/drive/folders/18oLroVJ1FSZAeyT1YzrUDWLdQUCYs5B4?usp=sharing).
 
-**[Download the grading APK for D3](https://expo.dev/artifacts/eas/yDBSoeRq_DHV07A_PkVaqQOMjscm2JDK-AVscRAHISs.apk)** 
+You can also scan the QR code to open the download on your Android device:
 
-Alternatively, scan the QR code:
-![D3 APK download QR code](deliverables/D3/apkqrcode.png)
+![D4 grading APK download QR code](deliverables/d4qrcode.png)
 
 **Android device:** 
 1. Download the APK.
