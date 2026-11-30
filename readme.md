@@ -529,10 +529,10 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 **Interactive Mockup**:
 [View our mockup](deliverables/D1/mockup.md)
 
-**D3 Evaluation Build**:
-[Download the grading APK for D3](https://expo.dev/artifacts/eas/yDBSoeRq_DHV07A_PkVaqQOMjscm2JDK-AVscRAHISs.apk)
+**D4 Evaluation Build**:
+[Download the grading APK for D4](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
 
 **Video walkthrough**:
-[Watch the D3 app demo on Google Drive](https://drive.google.com/drive/folders/1YgJ7Md3n5PAKQMQkcc001SYnELHp-_mQ)
+[Watch the D4 app demo on Google Drive](https://drive.google.com/drive/folders/1YgJ7Md3n5PAKQMQkcc001SYnELHp-_mQ)
 
 For installation, testing, and usage instructions, refer to Sections _Installation and Instructions for Use_ and _Testing_ above.
