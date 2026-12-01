@@ -304,6 +304,7 @@ Each command prints the passing and failing tests. The Bazel and Jest suites als
 | Saved-page replay: normalized showtimes match the real Cineplex page they came from | `sf1/cineplex-browser-worker/saved_page_replay_test.go` |
 | Seat preview reading different page structures | `sf1/cineplex-browser-worker/seat_preview_dom_test.mjs` |
 | Live-test runner safety (opt-in only, credentials stay private) | `sf1/cineplex-browser-worker/run_live_seats_test.py` |
+| End-to-end mock payment and booking integration | `scripts/cineplex-payment-demo.test.mjs`, `sba-mobile/services/fixtures/cineplexPaymentLoopback.spec.ts`, `sba-mobile/services/fixtures/cineplexPaymentDemo.spec.ts`, `sf1/api/rpc/handlers/send_ai_chat_message/cineplex/mock_payment_orchestration_test.go`, `sf1/api/rpc/handlers/send_ai_chat_message/cineplex/booking_flow_test.go`, `sf1/cineplex-browser-worker/post_payment_verification_test.go` |
 | `cineplex_discovery` AI tool (inputs, outputs, error codes) | `sf1/api/rpc/handlers/send_ai_chat_message/tools/cineplex_discovery_test.go` |
 | Ask Savi showtime, theatre and chat cards | `sba-mobile/components/ask-savi/*.spec.tsx` |
 
