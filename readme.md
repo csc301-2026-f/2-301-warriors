@@ -564,4 +564,4 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 **Video walkthrough**:
 [Watch the D4 app demo on Google Drive](https://drive.google.com/drive/u/1/folders/18oLroVJ1FSZAeyT1YzrUDWLdQUCYs5B4)
 
-For installation, testing, and usage instructions, refer to Sections _Installation and Instructions for Use_ and _Testing_ above.
+For installation, testing, and usage instructions, see [Installation and Instructions for Use](#installation-and-instructions-for-use) and [Testing](#testing) above.
