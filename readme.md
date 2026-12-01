@@ -562,6 +562,6 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 [Download the grading APK for D4](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
 
 **Video walkthrough**:
-[Watch the D4 app demo on Google Drive](https://drive.google.com/file/d/1k3Paie2iiXIufOCsNJUfwD9DvKy_sC_w/view?usp=sharing)
+[Watch the D4 app demo on Google Drive](https://drive.google.com/drive/u/1/folders/18oLroVJ1FSZAeyT1YzrUDWLdQUCYs5B4)
 
 For installation, testing, and usage instructions, refer to Sections _Installation and Instructions for Use_ and _Testing_ above.
