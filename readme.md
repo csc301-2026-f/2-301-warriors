@@ -1,7 +1,7 @@
 # 301 Warriors
 
-**NOTE**: the partner’s repo already had a D3 tag pointing to unrelated work, so the submission is tagged 301-warriors-D3. 
-Here is the snapshot link: https://github.com/cheapreats/ce/releases/tag/301-warriors-D3
+**NOTE**: The partner’s repo already had a D4 tag pointing to unrelated work, so the submission is tagged 301-warriors-D4. 
+Here is the snapshot link: [https://github.com/cheapreats/ce/releases/tag/301-warriors-D3](https://github.com/cheapreats/ce/releases/tag/301-warriors-D4)
 ​
 ## Partner Introduction
 
