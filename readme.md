@@ -1,7 +1,7 @@
 # 301 Warriors
 
-**NOTE**: the partner’s repo already had a D3 tag pointing to unrelated work, so the submission is tagged 301-warriors-D3. 
-Here is the snapshot link: https://github.com/cheapreats/ce/releases/tag/301-warriors-D3
+**NOTE**: The partner’s repo already had a D4 tag pointing to unrelated work, so the submission is tagged 301-warriors-D4. 
+Here is the snapshot link: [https://github.com/cheapreats/ce/releases/tag/301-warriors-D3](https://github.com/cheapreats/ce/releases/tag/301-warriors-D4)
 ​
 ## Partner Introduction
 
@@ -563,6 +563,6 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 [Download the grading APK for D4](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
 
 **Video walkthrough**:
-[Watch the D4 app demo on Google Drive](https://drive.google.com/file/d/1k3Paie2iiXIufOCsNJUfwD9DvKy_sC_w/view?usp=sharing)
+[Watch the D4 app demo on Google Drive](https://drive.google.com/drive/u/1/folders/18oLroVJ1FSZAeyT1YzrUDWLdQUCYs5B4)
 
-For installation, testing, and usage instructions, refer to Sections _Installation and Instructions for Use_ and _Testing_ above.
+For installation, testing, and usage instructions, see [Installation and Instructions for Use](#installation-and-instructions-for-use) and [Testing](#testing) above.
