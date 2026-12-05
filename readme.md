@@ -473,10 +473,144 @@ if c.Provider == "browserbase" && (c.BrowserbaseAPIKey == "" || c.BrowserbasePro
 }
 ```
 
+## Project Status (as of D5)
+
+### Completed
+- **Movie, theatre, and showtime discovery** through the `cineplex_discovery` AI tool, using live Cineplex data, with date and format filtering.
+- **Seat selection**: automatic and manual, including standard/D-BOX switching.
+- **Real pricing quotes** taken from Cineplex's own checkout review (not mocked).
+- **CAPTCHA handling**: detection, screenshot, Browserbase Live View handoff, and backend-verified resolution.
+- **Booking confirmation and digital ticket read-back** from Cineplex for an already-paid booking.
+
+### Known Limitations
+- **Payment cannot be completed for real users yet.** Stripe Link Agent Wallet needs credentials that Savi Finance must request through Stripe's OAuth application, which is under manual review (expected ~early 2027). Until then:
+  - Checkout reports the wallet as unavailable, and the app cannot confirm a booking.
+  - A mock payment flow exists, but only for automated tests (`cineplexPaymentDemo.spec.ts`, `mock_payment_orchestration_test.go`).
+  - Even with credentials, going live needs code changes: `sf1/api/linkwallet/config.go` currently requires test mode. Paying Cineplex with a Link virtual card also needs production authorization and a PCI review.
+- **Typed chat requests may return the default AI response.** Suggestion chips work. This appears to be model behaviour, not a code bug, so re-test before removing the warning in [Movie Discovery](#3-movie-discovery).
+- **Cineplex bot detection** can block requests. CAPTCHAs need a human to solve them, and a worker restart loses an in-progress challenge.
+- **Not yet implemented:** automatic handoff from payment to booking confirmation (see `sf1/cineplex-browser-worker/README.md`), and booking-related suggestion chips.
+- Worker feature flags (`CINEPLEX_BROWSER_WORKER_*_ENABLED`) can turn off login, discovery, or ticketing.
+
+
+
+
 ## Development and Project Maintenance
 
 This project builds on Savi Finance's existing codebase. Future developers should understand the existing architecture and conventions before modifying shared application components.
 ​
+
+### Local Development Setup
+
+#### Prerequisites
+
+- **Node.js 24** : pinned for CI in `.github/workflows/ci_pr.yaml`.
+- **Bazel via [Bazelisk](https://github.com/bazelbuild/bazelisk)** : Bazelisk reads the pinned version in `sf1/.bazelversion` (currently `9.0.0`) automatically. Go itself does not need to be installed separately; Bazel manages the Go toolchain (`sf1/go.mod` pins `go 1.26.0`).
+- **Docker and Docker Compose** : runs `dev/docker-compose.yml` (MongoDB, Redis, Mailpit, MinIO, third-party fakes).
+- **Python 3** : used by some backend scripts (e.g. `cineplex-browser-worker/run_live_seats.py`). TODO: confirm the minimum supported version; it is not pinned in the repo.
+- An Android/iOS simulator or device for `sba-mobile`.
+
+#### 1. Install root tooling
+
+```bash
+npm ci
+```
+
+#### 2. Start MongoDB and Redis (plus the rest of the local stack)
+
+`make dev-up` starts Dockerized MongoDB (port 27017) and Redis (port 6379) alongside Mailpit, MinIO, `sf1/api`, and `sf1/hosted-mcp`:
+
+```bash
+make dev-up      # blocking : run in a dedicated terminal
+make dev-status  # from a second terminal; verify services are healthy
+make dev-down    # stop when finished
+```
+
+It creates `sf1/api/.env` and `sf1/hosted-mcp/.env` from the tracked templates in `dev/env/` if they don't already exist. See [`dev/README.md`](dev/README.md) for the full service/port list and `DEV_PORT_OFFSET` for running a second stack.
+
+#### 3. Run the sf1 API
+
+`make dev-up` already starts `sf1/api`. After changing backend code, rebuild and restart just that service (data is preserved):
+
+```bash
+make dev-restart-api
+```
+
+#### 4. Run the cineplex-browser-worker
+
+This service is not part of the `make dev-up` stack (there is no `dev/env/` template for it). Run it directly from `sf1/`:
+
+```bash
+cd sf1
+bazel run //cineplex-browser-worker/cmd/server:server
+```
+
+It reads its configuration from the process environment (`sf1/cineplex-browser-worker/core.go`); TODO: there is no checked-in `.env.example` for this service, so provide these directly or in your own untracked `.env`:
+- `PORT`, `ENVIRONMENT`
+- `CINEPLEX_BROWSER_WORKER_SERVICE_SECRET` (required, 16+ characters)
+- `CINEPLEX_BROWSER_WORKER_PROVIDER` (`browserbase` requires `BROWSERBASE_API_KEY` and `BROWSERBASE_PROJECT_ID`)
+- `CINEPLEX_BROWSER_WORKER_LIVE_LOGIN_ENABLED`, `CINEPLEX_BROWSER_WORKER_PUBLIC_DISCOVERY_ENABLED`, `CINEPLEX_BROWSER_WORKER_TICKETING_ENABLED`
+- `REDIS_ADDR` (must point at the Redis started by `make dev-up`, e.g. `127.0.0.1:6379`)
+
+To let `sf1/api` reach it, set `CINEPLEX_BROWSER_WORKER_URL` (the worker's local address) and a matching `CINEPLEX_BROWSER_WORKER_SERVICE_SECRET` in `sf1/api/.env` (`sf1/api/rpc/handlers/send_ai_chat_message/cineplex/config.go`).
+
+#### 5. Run sba-mobile against the local backend
+
+```bash
+cd sba-mobile
+npm ci
+npx expo start --dev-client
+```
+
+This requires an installed native development build on your simulator/device first (see [mobile setup guide](sba-mobile/README.md)); Metro alone does not rebuild native code.
+
+Copy `sba-mobile/.env.example` to `sba-mobile/.env` and set **`EXPO_PUBLIC_API_TARGET`**, which selects which backend the app talks to (`sba-mobile/shared/utils/env.ts`):
+- `local` : same-machine simulator, talks to `localhost`.
+- `local_host` : physical device on your LAN; also set `EXPO_PUBLIC_API_HOST_IP` to your machine's LAN IP.
+- `prod` : production (default).
+
+`EXPO_PUBLIC_RPC_URL` overrides the resolved API origin directly (`sba-mobile/api/endpoints.ts`). Running `make dev-mobile` (`node dev/oidc.mjs mobile`) after `make dev-up` writes this automatically into an ignored `sba-mobile/.env.local` for local OAuth. `EXPO_PUBLIC_*` variables are inlined at bundle time : restart Metro with `--clear` after editing them.
+
+### Managing the Application
+
+Continuing this project requires accounts/access for the following services, already used by the existing Savi Finance codebase:
+
+- **Browserbase** : hosts the Cineplex browser-automation sessions (`sf1/cineplex-browser-worker/`).
+- **Stripe** : processes checkout payments (`sf1/api/stripe/`, `sf1/api/webhooks/stripe/`).
+- **Expo / EAS** : builds and distributes the mobile app (`sba-mobile/`).
+- **MongoDB** : primary application database.
+- **Redis** : caching and event coordination for `sf1/api`.
+
+Required environment variable names (set by Savi Finance):
+
+| Service | Variable | Used in |
+|---|---|---|
+| Browserbase | `BROWSERBASE_API_KEY`, `BROWSERBASE_PROJECT_ID` | `sf1/cineplex-browser-worker/core.go` |
+| Browserbase worker | `CINEPLEX_BROWSER_WORKER_SERVICE_SECRET` | `sf1/cineplex-browser-worker/core.go` |
+| Stripe | `STRIPE_SECRET_KEY`, `STRIPE_API_BASE` | `sf1/api/stripe/client.go` |
+| Stripe webhooks | `STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET` | `sf1/api/webhooks/stripe/handler.go` |
+| MongoDB | `MONGODB_URI` (or `MONGO_URI` / `MONGO_URL`) | `sf1/config/env.go`, read by `sf1/api/cmd/server/main.go` |
+| Redis | `REDIS_ADDR` | `sf1/api/cmd/server/main.go` |
+| Expo/EAS (CI builds) | `EXPO_TOKEN` | `sba-mobile/e2e/README.md` |
+
+### Enabling Stripe Link Agent Wallet
+
+See [Project Status: Known Limitations](#known-limitations) for what this blocks today.
+
+1. **Submit Stripe's Link Agent Wallet OAuth application.** Stripe reviews this manually; Savi Finance should not expect approval until roughly early 2027.
+2. **Receive a `client_id` and `client_secret` from Stripe** once approved.
+3. **Set the environment variables the code already reads** : `sf1/api/linkwallet/config.go` loads these from the process environment, so no code change is needed to supply them:
+   - `LINK_CLIENT_ID`, `LINK_CLIENT_SECRET` : the issued OAuth credentials.
+   - `LINK_PUBLISHABLE_KEY` : must start with `pk_test_` or `pk_live_`.
+   - `LINK_REDIRECT_URI` : HTTPS (or `http://localhost`/`127.0.0.1` for local dev), path exactly `/link/oauth/callback`, no query string.
+   - `LINK_NATIVE_RETURN_URI` : HTTPS, distinct from `LINK_REDIRECT_URI`, required for the mobile native OAuth return.
+   - `LINK_OAUTH_ENABLED=true` to turn the integration on at all (`config.go` rejects the other values above unless this is also set).
+   - `CINEPLEX_LINK_HOSTED_SPEND_ENABLED=true` and `CINEPLEX_LINK_FOUNDATION_ENABLED=true` to let `sf1/api` wire the hosted spend/payment path (`FlowTracker.ConfigureLinkPayment`, `hosted_spend.go`); both default to `false` (see `dev/env/sf1-api.env`).
+4. **Code change still required before going live**, independent of the above: `sf1/api/linkwallet/config.go`'s `validate()` currently hard-rejects any configuration where `LINK_TEST_MODE=false`, or where `CINEPLEX_LINK_BROWSER_HANDOFF_ENABLED`/`CINEPLEX_LINK_LIVE_SUBMISSION_ENABLED` are `true` (comment: *"Hosted merchant execution remains unavailable"*). Setting env vars alone keeps the integration in Stripe test mode. Lifting that gate for real purchases is a deliberate code change, not a config change.
+5. **Separately, before any real card is used to pay Cineplex**, `sf1/cineplex-browser-worker/README.md` ("Hosted activation review") requires written provider/merchant authorization and a payment-data/PCI review : track this alongside the OAuth approval, not after it.
+6. **Testing once enabled (test mode):** with `LINK_OAUTH_ENABLED=true`, `LINK_TEST_MODE=true` (the default), and the other `LINK_*`/`CINEPLEX_LINK_*` variables above set to Stripe test-mode values, exercise the mobile checkout flow against the local stack (`make dev-up`) : the wallet-connect step should report status `CONNECTED` instead of `BACKEND_UNAVAILABLE`, and `sba-mobile`'s payment status should report `Integration: "AVAILABLE"` (`mobile_payment.go`) instead of `"UNAVAILABLE"`.
+
+
 ### Repository Access and Setup 
 
 Developers continuing this project require:
