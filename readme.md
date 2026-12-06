@@ -2,6 +2,33 @@
 
 **NOTE**: The partner’s repo already had a D4 tag pointing to unrelated work, so the submission is tagged 301-warriors-D4. 
 Here is the snapshot link: [https://github.com/cheapreats/ce/releases/tag/301-warriors-D3](https://github.com/cheapreats/ce/releases/tag/301-warriors-D4)
+
+## Table of Contents
+
+1. [Partner Introduction](#partner-introduction)
+2. [Description](#description)
+3. [Key Features](#key-features)
+4. [Future Product Extensions](#future-product-extensions)
+5. [Application Workflow](#application-workflow)
+6. [Installation and Instructions for Use](#installation-and-instructions-for-use)
+7. [Technology Stack and Architecture](#technology-stack-and-architecture)
+8. [Testing](#testing)
+9. [Security and Non-Functional Requirements](#security-and-non-functional-requirements)
+10. [Project Status](#project-status-as-of-d5)
+    - [Feature Status](#feature-status)
+    - [Known Limitations](#known-limitations)
+11. [Development and Project Maintenance](#development-and-project-maintenance)
+    - [Cineplex Development Quick Start](#cineplex-development-quick-start)
+    - [Local Development Setup](#local-development-setup)
+    - [Managing the Application](#managing-the-application)
+    - [Enabling Stripe Link Agent Wallet](#enabling-stripe-link-agent-wallet)
+    - [Repository Access and Setup](#repository-access-and-setup)
+    - [Coding Standards](#coding-standards)
+    - [GitHub Development Workflow](#github-development-workflow)
+    - [Deployment and Release Management](#deployment-and-release-management)
+    - [Future Maintenance Recommendations](#future-maintenance-recommendations)
+12. [License](#license)
+13. [Demo and Evaluation Resources](#demo-and-evaluation-resources)
 ​
 ## Partner Introduction
 
@@ -58,20 +85,21 @@ The goal is to make movie discovery and booking more conversational, personalize
 - Modify booking selections directly through chat and refresh the quote to reflect the latest selections and pricing before proceeding to checkout.
 
 ### Checkout and Stripe Payment Processing
-- Complete the checkout process through a Stripe-integrated payment workflow.
-- Review and confirm payment details through Stripe's hosted payment experience.
-- Handle payment states, including pending, successful, declined, cancelled, and expired transactions.
+- Review the booking summary and current Cineplex pricing before checkout.
+- Initiate the Stripe-integrated hosted payment workflow.
+- Display payment availability and transaction states, including pending, successful, declined, cancelled, and expired states.
+- Real-user payment completion is currently unavailable. See [Known Limitations](#known-limitations).
 
 ### Booking Confirmation and Digital Tickets
-- Retrieve booking confirmation details following a successful payment and booking.
-- Display the confirmed booking information, including the selected movie, theatre, showtime, seats, and ticket details.
-- Provide users with digital ticket information so they can reference their completed bookings.
-- Ensure users can distinguish between pending payments and successfully confirmed bookings.
+- Retrieve and display booking details for bookings that have already been successfully completed through Cineplex.
+- Display the confirmed movie, theatre, showtime, seats, and ticket information.
+- Distinguish between completed payments and confirmed bookings.
+- Automatic booking confirmation following a new payment is not yet fully implemented.
 
 ### CAPTCHA and Bot-Detection Handling
 - Detect provider-side CAPTCHA and bot-detection challenges.
 - Capture challenge screenshots and provide Browserbase Live View for human intervention.
-- Track pending challenges and verify their resolution on the backend before continuing the original operation.
+- Verify challenge resolution on the backend before resuming the original operation.
 
 ## Future Product Extensions
 
@@ -90,8 +118,8 @@ The following capabilities are potential extensions for future development:
 2. **Theatre and Showtime Selection:** Explore available theatres, movies, and showtimes, refining the search conversationally.
 3. **Preference and Seat Selection:** Apply saved preferences, automatically select seats, or manually choose seats using the interactive seating map.
 4. **Booking Review:** Review the selected movie, theatre, showtime, seats, ticket quantities, and complete pricing breakdown.
-5. **Payment:** Proceed through Stripe's hosted payment experience to complete the transaction.
-6. **Booking Confirmation:** Retrieve and display the confirmed booking details and digital ticket information following successful payment and booking.
+5. **Payment:** Proceed through the Stripe-hosted payment workflow where the required integration is available. Real-user payment completion is currently unavailable in the evaluation build.
+6. **Booking Confirmation:** Retrieve and display Cineplex confirmation details and digital tickets for bookings that have already been successfully completed.
 
 ### Example Screenshots:
 
@@ -137,7 +165,7 @@ The following capabilities are potential extensions for future development:
 
 <p align="center">
   <img src="deliverables/screenshots/payment.jpg" alt="Checkout pop-up before proceeding to external payment page" width="250">
-  <img src="deliverables/screenshots/booking_confirmation.jpg" alt="Cineplex seating map showing available, occupied, and accessible seats" width="250">
+  <img src="deliverables/screenshots/booking_confirmation.jpg" alt="Cineplex booking confirmation displaying confirmed booking details" width="250">
 </p>
 
 <p align="center">
@@ -176,11 +204,11 @@ You can also scan the QR code to open the download on your Android device:
 
 The app opens signed in to a **demo account**. Internet access is required. The APK does not run on iPhones or the iOS Simulator.
 
-### 2. Open Ask Savi
+### 1. Open Ask Savi
 
 Select the **Ask Savi** tab at the bottom of the screen.
 
-### 3. Movie Discovery
+### 2. Movie Discovery
 **Use the suggestion chips to test this build.** Manually typed requests currently return the default AI response due to an LLM issue.
 
 Tap one of the following suggestion chips:
@@ -193,7 +221,7 @@ Review the displayed **theatre, movie, and showtime options**.
 
 Select a theatre from the search results to view its available movies and showtimes. Savi automatically recommends a suitable movie, showtime, and seats based on your request. Select `Other Movies` to explore alternative movie and showtime options.
 
-### 4. Seat Selection
+### 3. Seat Selection
 After selecting a theatre, movie, and showtime, Savi automatically selects the best available seats based on the number of tickets.
 
 To change the selection:
@@ -203,24 +231,24 @@ To change the selection:
 4. Review the seating map, which indicates available, occupied, and accessible seats, with labels explaining each category.
 5. Click `Use These Seats`, then click `Save` to proceed to the final booking summary.
 
-### 5. Booking Summary and Checkout
-Review your booking details and complete the checkout process:
+### 4. Booking Summary and Checkout
+Review your booking details before proceeding:
 
-1. **Review Pricing**: View the complete order breakdown, including adult and child ticket quantities, individual ticket prices, fees, taxes, and total cost.
+1. **Review Pricing**: View adult and child ticket quantities, individual ticket prices, fees, taxes, and the total cost.
 2. **Edit Your Selection**: Click `Edit` to modify your booking:
    - Changing the theatre, movie, or showtime restarts the selection process.
    - Modifying seats or adult/child ticket quantities prompts you to select seats again.
-3. **Refresh Quote**: Click `Refresh Quote` to retrieve updated pricing based on your latest selections.
-4. **Continue to Payment**: Click `Continue to Payment` to proceed to Stripe's hosted payment experience and complete your transaction
+3. **Continue to Payment**: Click `Continue to Payment` to initiate the Stripe-hosted payment workflow, if payment integration is available.
 
-### 6. Payment and Booking Confirmation
-After completing payment through Stripe:
+**Payment limitation:** Real-user payment completion is currently unavailable because additional partner-side Stripe authorization and production configuration are required. The evaluation build is not production-ready for payments.
 
-1. Return to the Savi Finance application.
-2. Allow the application to retrieve and display the latest payment and booking status.
-3. Review your booking confirmation and digital tickets, including the confirmed movie, theatre, showtime, and seat details.
+### 5. Booking Confirmation
 
-**Important**: Payment and booking statuses are displayed in the application so users can distinguish between pending transactions and successfully confirmed bookings.
+For an existing, successfully paid booking, the application can retrieve and display its available Cineplex confirmation details.
+
+**Note:** Automatic booking confirmation following a new payment is not yet fully implemented. A pending payment does not mean that a booking has been confirmed.
+
+See [Known Limitations](#known-limitations) for more details.
 
 ## Technology Stack and Architecture
 
@@ -475,30 +503,51 @@ if c.Provider == "browserbase" && (c.BrowserbaseAPIKey == "" || c.BrowserbasePro
 
 ## Project Status (as of D5)
 
-### Completed
-- **Movie, theatre, and showtime discovery** through the `cineplex_discovery` AI tool, using live Cineplex data, with date and format filtering.
-- **Seat selection**: automatic and manual, including standard/D-BOX switching.
-- **Real pricing quotes** taken from Cineplex's own checkout review (not mocked).
-- **CAPTCHA handling**: detection, screenshot, Browserbase Live View handoff, and backend-verified resolution.
-- **Booking confirmation and digital ticket read-back** from Cineplex for an already-paid booking.
+### Feature Status
+
+| Feature | Status | Notes |
+|---|---|---|
+| Movie, theatre, and showtime discovery | Implemented with limitations | Suggestion chips work; typed requests may return a default AI response |
+| Saved booking preferences | Implemented | Preferences can be applied and overridden |
+| Automatic seat selection | Implemented | Uses ticket quantity and seating preferences |
+| Manual seat selection | Implemented | Includes standard and D-BOX seating |
+| Live Cineplex pricing | Implemented | Retrieves pricing from Cineplex checkout review |
+| Booking summary and quote refresh | Implemented | Users can review selections and refresh pricing |
+| CAPTCHA handling | Implemented | Supports detection, screenshot capture, Browserbase Live View, and backend verification |
+| Stripe payment integration | Partially implemented | Real-user payment completion is unavailable pending partner-side authorization and production configuration |
+| Booking confirmation read-back | Partially implemented | Can retrieve details for an already-paid booking |
+| Automatic payment-to-booking handoff | Not implemented | Requires further integration work |
 
 ### Known Limitations
-- **Payment cannot be completed for real users yet.** Stripe Link Agent Wallet needs credentials that Savi Finance must request through Stripe's OAuth application, which is under manual review (expected ~early 2027). Until then:
-  - Checkout reports the wallet as unavailable, and the app cannot confirm a booking.
-  - A mock payment flow exists, but only for automated tests (`cineplexPaymentDemo.spec.ts`, `mock_payment_orchestration_test.go`).
-  - Even with credentials, going live needs code changes: `sf1/api/linkwallet/config.go` currently requires test mode. Paying Cineplex with a Link virtual card also needs production authorization and a PCI review.
-- **Typed chat requests may return the default AI response.** Suggestion chips work. This appears to be model behaviour, not a code bug, so re-test before removing the warning in [Movie Discovery](#3-movie-discovery).
-- **Cineplex bot detection** can block requests. CAPTCHAs need a human to solve them, and a worker restart loses an in-progress challenge.
-- **Not yet implemented:** automatic handoff from payment to booking confirmation (see `sf1/cineplex-browser-worker/README.md`), and booking-related suggestion chips.
-- Worker feature flags (`CINEPLEX_BROWSER_WORKER_*_ENABLED`) can turn off login, discovery, or ticketing.
 
+- **Real-user payments are unavailable:** Stripe Link Agent Wallet production authorization is still pending. The existing mock payment flow is intended for automated tests only.
+- **Typed chat requests:** Some manually typed requests return a default AI response. The predefined movie-discovery suggestion chips provide the supported evaluation path.
+- **Cineplex bot detection:** Provider-side challenges may interrupt browser automation and require human intervention. An in-progress challenge may be lost if the worker restarts.
+- **Automatic payment-to-booking handoff:** The complete automatic transition from successful payment to booking confirmation remains unfinished.
+- **Booking-related suggestion chips:** Additional booking-specific suggestion chips have not been implemented.
+- **Feature flags:** Cineplex worker functionality can be disabled through the relevant `CINEPLEX_BROWSER_WORKER_*_ENABLED` environment variables.
 
-
+See [`sf1/cineplex-browser-worker/README.md`](sf1/cineplex-browser-worker/README.md) for additional worker-specific implementation and operational details.
 
 ## Development and Project Maintenance
 
 This project builds on Savi Finance's existing codebase. Future developers should understand the existing architecture and conventions before modifying shared application components.
 ​
+### Cineplex Development Quick Start
+
+For developers continuing work on the Cineplex integration, follow this setup order:
+
+1. Obtain authorized access to the `cheapreats/ce` repository and the required Savi development services.
+2. Install root dependencies using `npm ci`.
+3. Start the local development environment using `make dev-up`.
+4. Configure and start the Cineplex browser worker using the required environment variables.
+5. Configure the backend API to connect to the worker's local address and matching service secret.
+6. Install the mobile application's dependencies and configure its local API target.
+7. Run the relevant backend, worker, and mobile automated tests before making changes.
+
+**Credential ownership:** Savi Finance must provide or authorize access to Browserbase, Stripe, Expo/EAS, and any other required service accounts. Never commit API keys, service secrets, payment credentials, or production environment files to the repository.
+
+See [Local Development Setup](#local-development-setup) for detailed installation commands and configuration instructions.
 
 ### Local Development Setup
 
@@ -610,24 +659,6 @@ See [Project Status: Known Limitations](#known-limitations) for what this blocks
 5. **Separately, before any real card is used to pay Cineplex**, `sf1/cineplex-browser-worker/README.md` ("Hosted activation review") requires written provider/merchant authorization and a payment-data/PCI review : track this alongside the OAuth approval, not after it.
 6. **Testing once enabled (test mode):** with `LINK_OAUTH_ENABLED=true`, `LINK_TEST_MODE=true` (the default), and the other `LINK_*`/`CINEPLEX_LINK_*` variables above set to Stripe test-mode values, exercise the mobile checkout flow against the local stack (`make dev-up`) : the wallet-connect step should report status `CONNECTED` instead of `BACKEND_UNAVAILABLE`, and `sba-mobile`'s payment status should report `Integration: "AVAILABLE"` (`mobile_payment.go`) instead of `"UNAVAILABLE"`.
 
-
-### Repository Access and Setup 
-
-Developers continuing this project require:
-- Authorized access to the Savi Finance GitHub repository.
-- Access to the relevant development environment and dependencies.
-- Required configuration and credentials supplied by Savi Finance.
-- Familiarity with the mobile application, Go backend, and Cineplex browser worker.
-
-The project is maintained within the existing Savi codebase rather than as an independently deployable application.
-
-For changes involving the Cineplex integration, begin by reviewing:
-- `sba-mobile/` for mobile application functionality.
-- `sf1/api/` for backend request handling and AI tool integration.
-- `sf1/cineplex-browser-worker/` for browser automation and Cineplex interactions.
-
-Run the relevant automated tests before submitting changes.
-
 ### Coding Standards
 
 We follow the existing conventions of the Savi Finance codebase.
@@ -644,9 +675,9 @@ We follow the existing conventions of the Savi Finance codebase.
 The team uses `main` as the stable integration branch. Development should take place on separate feature branches rather than directly on main.
 
 Branch naming conventions:
-- `feat(cineplex)`: <feature-name> — New functionality.
-- `fix(cineplex)`: <issue-name> — Bug fixes.
-- `docs(cineplex)`: <change-name> — Documentation changes.
+- feat/cineplex-<feature-name>
+- fix/cineplex-<issue-name>
+- docs/cineplex-<change-name>
 
 **Pull request process**:
 
@@ -667,6 +698,8 @@ The expected development and release workflow is:
 `Development Branch → Pull Request → Code Review → Automated Testing → main → Deployment`
 
 Only reviewed and approved changes should be merged into main and made eligible for deployment.
+
+**Current Deployment Status**: The Cineplex integration has been implemented and is available in the team's evaluation build for testing and demonstration. However, it has not yet been fully deployed or enabled in the production Savi Finance application for real users. Further testing, partner-side configuration, and integration work are required before production release.
 
 The existing Savi deployment infrastructure should be used when releasing changes. Future developers should coordinate with Savi Finance to obtain the appropriate deployment permissions, environment configuration, and release procedures.
 ​
@@ -689,7 +722,8 @@ This project uses the **MIT License** for code authored by the CSC301 team. We c
 This license applies only to code owned by the student team. Any pre-existing Savi Finance code, third-party libraries, or external dependencies remain subject to their original licenses and ownership terms.
 
 ## Demo and Evaluation Resources
-**Video walkthrough**:
+
+**Video Walkthrough**:
 [Watch the D5 app demo](VIDEO_LINK)
 
 **Permission: Athena sample**
@@ -702,15 +736,10 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 - "I agree", Zainab Siddiqui, December 5, 2026.
 - "I agree", Aadya Uniyal, December 5, 2026.
 
-
-
 **Interactive Mockup**:
 [View our mockup](deliverables/D1/mockup.md)
 
 **D4 Evaluation Build**:
 [Download the grading APK for D4](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
-
-**Video walkthrough**:
-[Watch the D4 app demo on Google Drive](https://drive.google.com/drive/u/1/folders/18oLroVJ1FSZAeyT1YzrUDWLdQUCYs5B4)
 
 For installation, testing, and usage instructions, see [Installation and Instructions for Use](#installation-and-instructions-for-use) and [Testing](#testing) above.
