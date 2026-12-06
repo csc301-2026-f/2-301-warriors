@@ -22,7 +22,6 @@ Here is the snapshot link: [https://github.com/cheapreats/ce/releases/tag/301-wa
     - [Local Development Setup](#local-development-setup)
     - [Managing the Application](#managing-the-application)
     - [Enabling Stripe Link Agent Wallet](#enabling-stripe-link-agent-wallet)
-    - [Repository Access and Setup](#repository-access-and-setup)
     - [Coding Standards](#coding-standards)
     - [GitHub Development Workflow](#github-development-workflow)
     - [Deployment and Release Management](#deployment-and-release-management)
