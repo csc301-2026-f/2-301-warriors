@@ -689,6 +689,20 @@ This project uses the **MIT License** for code authored by the CSC301 team. We c
 This license applies only to code owned by the student team. Any pre-existing Savi Finance code, third-party libraries, or external dependencies remain subject to their original licenses and ownership terms.
 
 ## Demo and Evaluation Resources
+**Video walkthrough**:
+[Watch the D5 app demo](VIDEO_LINK)
+
+**Permission: Athena sample**
+- Partner: Ralph Maamari, December 5, 2026, by email reply.
+- "I agree", Samaah Abdullah, December 5, 2026.
+- "I agree", Jeremy Chan, December 5, 2026.
+- "I agree", Akram Klai, December 5, 2026.
+- "I agree", Tarun Kalyanasundaram, December 5, 2026.
+- "I agree", Yuan Lu, December 5, 2026.
+- "I agree", Zainab Siddiqui, December 5, 2026.
+- "I agree", Aadya Uniyal, December 5, 2026.
+
+
 
 **Interactive Mockup**:
 [View our mockup](deliverables/D1/mockup.md)
