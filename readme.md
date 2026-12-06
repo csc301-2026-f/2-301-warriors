@@ -526,8 +526,6 @@ if c.Provider == "browserbase" && (c.BrowserbaseAPIKey == "" || c.BrowserbasePro
 - **Booking-related suggestion chips:** Additional booking-specific suggestion chips have not been implemented.
 - **Feature flags:** Cineplex worker functionality can be disabled through the relevant `CINEPLEX_BROWSER_WORKER_*_ENABLED` environment variables.
 
-See [`sf1/cineplex-browser-worker/README.md`](sf1/cineplex-browser-worker/README.md) for additional worker-specific implementation and operational details.
-
 ## Development and Project Maintenance
 
 This project builds on Savi Finance's existing codebase. Future developers should understand the existing architecture and conventions before modifying shared application components.
@@ -674,9 +672,9 @@ We follow the existing conventions of the Savi Finance codebase.
 The team uses `main` as the stable integration branch. Development should take place on separate feature branches rather than directly on main.
 
 Branch naming conventions:
-- feat/cineplex-<feature-name>
-- fix/cineplex-<issue-name>
-- docs/cineplex-<change-name>
+- `feat/cineplex-<feature-name>`
+- `fix/cineplex-<issue-name>`
+- `docs/cineplex-<change-name>`
 
 **Pull request process**:
 
