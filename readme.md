@@ -721,7 +721,7 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 ## Demo and Evaluation Resources
 
 **Video Walkthrough**:
-[Watch the D5 app demo](VIDEO_LINK)
+[Watch the D5 app demo](https://drive.google.com/drive/folders/1siFQTF455aGtOJYDTMs9EXiEOqLfSMdP?usp=sharing)
 
 **Permission: Athena sample**
 - Partner: Ralph Maamari, December 5, 2026, by email reply.
@@ -737,6 +737,6 @@ This license applies only to code owned by the student team. Any pre-existing Sa
 [View our mockup](deliverables/D1/mockup.md)
 
 **D4 Evaluation Build**:
-[Download the grading APK for D4](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
+[Download the grading APK](https://expo.dev/artifacts/eas/oKrCdWkvnugosX5FP3chdLLyGrl0xxvbABVoYdhG2mA.apk)
 
 For installation, testing, and usage instructions, see [Installation and Instructions for Use](#installation-and-instructions-for-use) and [Testing](#testing) above.
